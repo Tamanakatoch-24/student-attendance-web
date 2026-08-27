@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: sidebar('dashboard')}"></div>
+
+    <div class="content-col">
+        <div th:replace="~{fragments/topbar :: topbar(${username})}"></div>
+
+        <div class="main">
+            <div class="eyebrow">Overview</div>
+            <h1>Welcome, <span th:text="${username}">Faculty</span></h1>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+                    </div>
+                    <div class="stat-label-top">Total Students</div>
+                    <div class="stat-num" th:text="${totalStudents}">0</div>
+                    <a class="stat-more" href="/students">More info &rarr;</a>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="m9 16 2 2 4-4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </div>
+                    <div class="stat-label-top">Overall Attendance</div>
+                    <div class="stat-num" th:text="${overallAttendance != null} ? ${#numbers.formatDecimal(overallAttendance,1,1)} + '%' : '&mdash;'">0%</div>
+                    <a class="stat-more" href="/attendance">More info &rarr;</a>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <div class="stat-label-top">Attendance Shortage</div>
+                    <div class="stat-num" th:text="${shortageCount}">0</div>
+                    <a class="stat-more" href="/students">More info &rarr;</a>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/></svg>
+                    </div>
+                    <div class="stat-label-top">Marks Entries</div>
+                    <div class="stat-num" th:text="${marksEntryCount}">0</div>
+                    <a class="stat-more" href="/marks">More info &rarr;</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Quick Actions</h2>
+                <a class="btn" href="/students/new">Add Student</a>
+                <a class="btn btn-secondary" href="/attendance">Mark Attendance</a>
+                <a class="btn btn-secondary" href="/marks">Enter Marks</a>
+                <a class="btn btn-secondary" href="/report">Generate Report</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: sidebar('report')}"></div>
+
+    <div class="content-col">
+        <div th:replace="~{fragments/topbar :: topbar(null)}"></div>
+
+    <div class="main">
+        <div class="eyebrow">Performance</div>
+        <h1>Generate Report</h1>
+
+        <div class="card" style="max-width:480px;">
+            <form onsubmit="event.preventDefault(); window.location.href='/report/' + document.getElementById('rollNo').value;">
+                <label for="rollNo">Student</label>
+                <select id="rollNo" required>
+                    <option value="" disabled selected>Select a student</option>
+                    <option th:each="s : ${students}" th:value="${s.rollNo}"
+                            th:text="${s.rollNo + ' - ' + s.name}"></option>
+                </select>
+                <button type="submit">View Report</button>
+            </form>
+        </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

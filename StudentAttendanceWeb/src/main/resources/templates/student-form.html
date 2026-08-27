@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Form &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: sidebar('students')}"></div>
+
+    <div class="content-col">
+        <div th:replace="~{fragments/topbar :: topbar(null)}"></div>
+
+    <div class="main">
+        <div class="eyebrow" th:text="${isEdit} ? 'Edit Record' : 'New Record'">New Record</div>
+        <h1 th:text="${isEdit} ? 'Edit Student' : 'Add Student'">Add Student</h1>
+
+        <div class="card" style="max-width:480px;">
+            <form th:if="${isEdit}" th:action="@{/students/{rollNo}/update(rollNo=${student.rollNo})}" method="post">
+                <label>Roll No.</label>
+                <input type="text" th:value="${student.rollNo}" disabled>
+
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" th:value="${student.name}" required>
+
+                <label for="className">Class</label>
+                <input type="text" id="className" name="className" th:value="${student.className}" required>
+
+                <label for="contact">Contact</label>
+                <input type="text" id="contact" name="contact" th:value="${student.contact}">
+
+                <button type="submit">Save Changes</button>
+                <a class="btn btn-secondary" href="/students">Cancel</a>
+            </form>
+
+            <form th:unless="${isEdit}" action="/students" method="post">
+                <label for="rollNo">Roll No.</label>
+                <input type="text" id="rollNo" name="rollNo" required autofocus>
+
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="className">Class</label>
+                <input type="text" id="className" name="className" required>
+
+                <label for="contact">Contact</label>
+                <input type="text" id="contact" name="contact">
+
+                <label for="password">Student Portal Password</label>
+                <input type="text" id="password" name="password" placeholder="Leave blank to default to roll number">
+
+                <button type="submit">Add Student</button>
+                <a class="btn btn-secondary" href="/students">Cancel</a>
+            </form>
+        </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

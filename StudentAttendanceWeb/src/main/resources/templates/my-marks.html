@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Marks &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/student-nav :: topbar('marks')}"></div>
+
+<div class="portal-main">
+    <div class="eyebrow">Mark Sheet</div>
+    <h1>My Marks</h1>
+
+    <div class="card">
+        <div th:if="${average != null}">
+            <div class="stat" th:text="${#numbers.formatDecimal(average, 1, 2)} + '%'">0%</div>
+            <div class="stat-label">Overall Average</div>
+        </div>
+        <div th:if="${average == null}" style="color:var(--muted);">No marks entered yet.</div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr><th>Subject</th><th>Label</th><th>Marks</th><th>%</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="m : ${records}">
+                <td th:text="${m.subject}"></td>
+                <td th:text="${m.mstNo}"></td>
+                <td class="mono" th:text="${m.marksObtained} + ' / ' + ${m.maxMarks}"></td>
+                <td class="mono" th:text="${#numbers.formatDecimal(m.percentage, 1, 1)} + '%'"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(records)}">
+                <td colspan="4" style="color:var(--muted);">No records yet.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

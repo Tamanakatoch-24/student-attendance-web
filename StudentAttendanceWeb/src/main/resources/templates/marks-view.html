@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Marks &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: sidebar('marks')}"></div>
+
+    <div class="content-col">
+        <div th:replace="~{fragments/topbar :: topbar(null)}"></div>
+
+    <div class="main">
+        <div class="eyebrow">Mark Sheet</div>
+        <h1>Marks &middot; <span class="mono" th:text="${rollNo}"></span>
+            <span th:if="${student}" th:text="'(' + ${student.name} + ')'"></span></h1>
+
+        <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+        <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+        <div class="card">
+            <div th:if="${average != null}">
+                <div class="stat" th:text="${#numbers.formatDecimal(average, 1, 2)} + '%'">0%</div>
+                <div class="stat-label">Overall Average</div>
+            </div>
+            <div th:if="${average == null}" style="color:var(--muted);">No marks entered yet.</div>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                <tr><th>Subject</th><th>Label</th><th>Marks</th><th>%</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="m : ${records}">
+                    <td th:text="${m.subject}"></td>
+                    <td th:text="${m.mstNo}"></td>
+                    <td class="mono" th:text="${m.marksObtained} + ' / ' + ${m.maxMarks}"></td>
+                    <td class="mono" th:text="${#numbers.formatDecimal(m.percentage, 1, 1)} + '%'"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(records)}">
+                    <td colspan="4" style="color:var(--muted);">No records yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a class="btn btn-secondary" href="/marks">&larr; Back to Marks</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Students &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: sidebar('students')}"></div>
+
+    <div class="content-col">
+        <div th:replace="~{fragments/topbar :: topbar(null)}"></div>
+
+        <div class="main">
+            <div class="eyebrow">Records</div>
+            <h1>Students</h1>
+
+            <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+            <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+            <div class="card">
+                <div class="dt-toolbar">
+                    <div class="dt-actions">
+                        <a class="btn" href="/students/new" style="margin:0;">+ Add Student</a>
+                        <button type="button" onclick="dtCopy('studentsTable')">Copy</button>
+                        <button type="button" onclick="dtExportCsv('studentsTable','students')">Excel</button>
+                        <button type="button" onclick="dtPrint()">PDF</button>
+                    </div>
+                    <div class="dt-search">
+                        <input type="text" placeholder="Quick search this page..." oninput="dtFilter(this,'studentsTable')">
+                    </div>
+                </div>
+
+                <form method="get" action="/students" style="display:flex; gap:0.5rem; align-items:flex-end; margin-bottom:1rem;">
+                    <div style="flex:1;">
+                        <label for="keyword" style="margin-top:0;">Search by Roll No. or Name (server-side)</label>
+                        <input type="text" id="keyword" name="keyword" th:value="${keyword}">
+                    </div>
+                    <button type="submit" style="margin-top:0;">Search</button>
+                    <a class="btn btn-secondary" href="/students" style="margin-top:0;">Clear</a>
+                </form>
+
+                <table id="studentsTable">
+                    <thead>
+                    <tr>
+                        <th>Roll No.</th>
+                        <th>Name</th>
+                        <th>Class</th>
+                        <th>Contact</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="s : ${students}">
+                        <td class="mono" th:text="${s.rollNo}"></td>
+                        <td th:text="${s.name}"></td>
+                        <td th:text="${s.className}"></td>
+                        <td class="mono" th:text="${s.contact}"></td>
+                        <td>
+                            <a th:href="@{/students/{rollNo}/edit(rollNo=${s.rollNo})}">Edit</a>
+                            &nbsp;|&nbsp;
+                            <a th:href="@{/attendance/{rollNo}(rollNo=${s.rollNo})}">Attendance</a>
+                            &nbsp;|&nbsp;
+                            <a th:href="@{/report/{rollNo}(rollNo=${s.rollNo})}">Report</a>
+                            &nbsp;|&nbsp;
+                            <form th:action="@{/students/{rollNo}/delete(rollNo=${s.rollNo})}" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Delete this student?');">
+                                <button type="submit" class="btn-danger" style="margin:0; padding:0.15rem 0.5rem; font-size:0.8rem;">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(students)}">
+                        <td colspan="5" style="color:var(--muted);">No students found.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/table-tools.js"></script>
+</body>
+</html>

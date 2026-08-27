@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Report &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: sidebar('report')}"></div>
+
+    <div class="content-col">
+        <div th:replace="~{fragments/topbar :: topbar(null)}"></div>
+
+    <div class="main">
+        <div class="eyebrow">Performance Report</div>
+        <h1 th:if="${student}" th:text="${student.name} + ' (' + ${rollNo} + ')'">Student</h1>
+        <h1 th:unless="${student}">No student found for roll number <span th:text="${rollNo}"></span></h1>
+
+        <div th:if="${student}">
+            <div class="card">
+                <table style="width:auto;">
+                    <tr><td style="color:var(--muted);">Class</td><td th:text="${student.className}"></td></tr>
+                    <tr><td style="color:var(--muted);">Contact</td><td th:text="${student.contact}"></td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Attendance</h2>
+                <div th:if="${attendancePct != null}">
+                    <div class="stat" th:text="${#numbers.formatDecimal(attendancePct, 1, 2)} + '%'">0%</div>
+                    <div class="stat-label">Attendance Percentage</div>
+                    <p th:if="${shortage}">
+                        <span class="badge badge-warning">Shortage &mdash; below <span th:text="${threshold}"></span>% threshold</span>
+                    </p>
+                </div>
+                <div th:if="${attendancePct == null}" style="color:var(--muted);">No attendance records yet.</div>
+            </div>
+
+            <div class="card">
+                <h2>Marks</h2>
+                <table>
+                    <thead>
+                    <tr><th>Subject</th><th>Label</th><th>Marks</th><th>%</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="m : ${marks}">
+                        <td th:text="${m.subject}"></td>
+                        <td th:text="${m.mstNo}"></td>
+                        <td class="mono" th:text="${m.marksObtained} + ' / ' + ${m.maxMarks}"></td>
+                        <td class="mono" th:text="${#numbers.formatDecimal(m.percentage, 1, 1)} + '%'"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(marks)}">
+                        <td colspan="4" style="color:var(--muted);">No marks entered yet.</td>
+                    </tr>
+                    </tbody>
+                </table>
+                <p th:if="${average != null}">
+                    <strong>Overall Average:</strong>
+                    <span th:text="${#numbers.formatDecimal(average, 1, 2)} + '%'"></span>
+                </p>
+            </div>
+        </div>
+
+        <a class="btn btn-secondary" href="/report">&larr; Back</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

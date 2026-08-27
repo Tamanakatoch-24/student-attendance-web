@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="login-wrap">
+    <div class="login-panel">
+        <div class="login-brand">
+            <div class="ledger-lines"></div>
+            <div class="login-brand-content">
+                <div class="eyebrow" style="color:#8FE0D3;">Est. Records System</div>
+                <h1>Student Attendance &amp; Performance Management</h1>
+                <p>One register for attendance, marks, and performance &mdash;
+                   built for faculty to manage, and students to check in on
+                   their own progress.</p>
+            </div>
+        </div>
+
+        <div class="login-form-side">
+            <input type="radio" name="tab" id="tab-faculty" class="tab-radio"
+                   th:checked="${activeTab == null or activeTab == 'faculty'}">
+            <input type="radio" name="tab" id="tab-student" class="tab-radio"
+                   th:checked="${activeTab == 'student'}">
+
+            <div class="tab-switch">
+                <label for="tab-faculty" class="tab-label">Faculty</label>
+                <label for="tab-student" class="tab-label">Student</label>
+            </div>
+
+            <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+            <div class="tab-panel tab-panel-faculty">
+                <form method="post" action="/login">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <button type="submit">Log In as Faculty</button>
+                </form>
+            </div>
+
+            <div class="tab-panel tab-panel-student">
+                <form method="post" action="/student-login">
+                    <label for="rollNo">Roll No.</label>
+                    <input type="text" id="rollNo" name="rollNo" required>
+
+                    <label for="spassword">Password</label>
+                    <input type="password" id="spassword" name="password" required>
+
+                    <button type="submit">Log In as Student</button>
+                </form>
+                <p class="hint">Default password is your roll number, unless
+                   your faculty has changed it.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

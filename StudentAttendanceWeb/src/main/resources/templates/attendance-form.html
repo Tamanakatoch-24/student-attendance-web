@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mark Attendance &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: sidebar('attendance')}"></div>
+
+    <div class="content-col">
+        <div th:replace="~{fragments/topbar :: topbar(null)}"></div>
+
+    <div class="main">
+        <div class="eyebrow">Daily Register</div>
+        <h1>Mark Attendance</h1>
+
+        <div class="card" style="max-width:480px;">
+            <form action="/attendance" method="post">
+                <label for="rollNo">Student</label>
+                <select id="rollNo" name="rollNo" required>
+                    <option value="" disabled selected>Select a student</option>
+                    <option th:each="s : ${students}" th:value="${s.rollNo}"
+                            th:text="${s.rollNo + ' - ' + s.name}"></option>
+                </select>
+
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date">
+
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
+
+                <button type="submit">Save Attendance</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>View a Student's Attendance</h2>
+            <form onsubmit="event.preventDefault(); window.location.href='/attendance/' + document.getElementById('viewRollNo').value;">
+                <label for="viewRollNo">Roll No.</label>
+                <input type="text" id="viewRollNo" placeholder="e.g. CS101">
+                <button type="submit">View</button>
+            </form>
+        </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

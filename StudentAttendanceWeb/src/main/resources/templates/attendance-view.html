@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: sidebar('attendance')}"></div>
+
+    <div class="content-col">
+        <div th:replace="~{fragments/topbar :: topbar(null)}"></div>
+
+    <div class="main">
+        <div class="eyebrow">Daily Register</div>
+        <h1>Attendance &middot; <span class="mono" th:text="${rollNo}"></span>
+            <span th:if="${student}" th:text="'(' + ${student.name} + ')'"></span></h1>
+
+        <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+        <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+        <div class="card">
+            <div th:if="${percentage != null}">
+                <div class="stat" th:text="${#numbers.formatDecimal(percentage, 1, 2)} + '%'">0%</div>
+                <div class="stat-label">Attendance Percentage</div>
+                <p th:if="${shortage}">
+                    <span class="badge badge-warning">Shortage &mdash; below <span th:text="${threshold}"></span>% threshold</span>
+                </p>
+            </div>
+            <div th:if="${percentage == null}" style="color:var(--muted);">No attendance records yet.</div>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                <tr><th>Date</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${records}">
+                    <td class="mono" th:text="${r.date}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${r.status == 'Present'} ? 'badge-present' : 'badge-absent'"
+                              th:text="${r.status}"></span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(records)}">
+                    <td colspan="2" style="color:var(--muted);">No records yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a class="btn btn-secondary" href="/attendance">&larr; Back to Attendance</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

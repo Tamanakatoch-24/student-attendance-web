@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Dashboard &middot; Student Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/student-nav :: topbar('dashboard')}"></div>
+
+<div class="portal-main">
+    <div class="eyebrow">Welcome back</div>
+    <h1 th:if="${student}" th:text="${student.name}">Student</h1>
+
+    <div class="card" style="display:flex; gap:2rem; align-items:center; flex-wrap:wrap;">
+        <div th:if="${attendancePct != null}">
+            <div class="ring" th:style="'--pct:' + ${attendancePct} + ';' + (${shortage} ? '--ring-color: var(--amber);' : '')">
+                <div class="ring-inner">
+                    <div class="ring-value" th:text="${#numbers.formatDecimal(attendancePct, 1, 0)} + '%'">0%</div>
+                    <div class="ring-label">Attendance</div>
+                </div>
+            </div>
+            <p th:if="${shortage}" style="text-align:center;">
+                <span class="badge badge-warning">Below <span th:text="${threshold}"></span>% threshold</span>
+            </p>
+        </div>
+        <div th:if="${attendancePct == null}" style="color:var(--muted);">
+            No attendance records yet.
+        </div>
+
+        <div style="flex:1; min-width:200px;">
+            <div class="stat" th:if="${average != null}" th:text="${#numbers.formatDecimal(average, 1, 1)} + '%'">0%</div>
+            <div class="stat" th:if="${average == null}">&mdash;</div>
+            <div class="stat-label">Overall Marks Average</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Quick Links</h2>
+        <a class="btn" href="/my/attendance">View Attendance History</a>
+        <a class="btn btn-secondary" href="/my/marks">View Marks</a>
+    </div>
+</div>
+</body>
+</html>

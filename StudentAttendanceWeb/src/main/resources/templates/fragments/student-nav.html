@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="topbar(active)" class="portal-topbar">
+    <div class="brand">My Student Portal</div>
+    <div>
+        <a href="/my/dashboard" th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+        <a href="/my/attendance" th:classappend="${active == 'attendance'} ? 'active'">Attendance</a>
+        <a href="/my/marks" th:classappend="${active == 'marks'} ? 'active'">Marks</a>
+        <a href="/logout">Log Out</a>
+    </div>
+</div>
+</body>
+</html>
